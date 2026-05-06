@@ -1,0 +1,226 @@
+.box1{
+    width: 200px;
+    height: 200px;
+    background-color: red;
+    margin-left: 260px;
+  
+    position: static;
+}
+.box2{
+    width: 200px;
+    height: 200px;
+    background-color: blue;
+  
+    position: relative;
+}
+.box3{
+    width: 200px;
+    height: 200px;
+    background-color: green;
+    margin-left: 550px;
+   
+    position: absolute;
+}
+.box4{
+    width: 200px;
+    height: 200px;
+    background-color: yellow;
+   
+    position:fixed
+}
+.box5{
+    width: 200px;
+    height: 200px;
+    background-color: black;
+
+    position:sticky;
+}
+.boxes{
+    display:flex;
+    flex-direction:column;
+    gap: 20px;
+    border: 2px solid black;
+    padding: 10px;
+}
+.buttonfixed{
+    border: 2px solid black;
+    height: 300px;
+    width: auto;
+    margin-top: 40px;
+}
+button{
+    padding: 10px;
+    margin: 10px;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+}
+button::after{
+    content:"";
+}
+button:hover::after{
+    content:"!!!!";
+   
+}
+button:hover{
+    background-color: lightblue;
+    border-radius: 9px;
+}
+h1{
+    position: sticky;
+    top: 0;
+    background-color: white;
+    padding: 10px;
+    text-align: center;
+}
+h1::before{
+    content: "This is a sticky header";
+    display: block;
+    font-size: 20px;
+    color: red;
+}
+h1::after{
+    content: "It will stay at the top of the page when you scroll";
+    display: block;
+    font-size: 16px;
+    color: blue;
+}
+h1:hover::after{
+    color : green;
+}
+.search-box{
+    width: 300px;
+    margin-top: 20px;
+}
+
+.search-box input{
+    width: 10%;
+    padding:10px ;
+    font-size: 16px;
+    border-radius: 12px;
+    position: absolute;
+    right: 120px;
+}
+
+ul{
+ list-style: none;
+}
+
+
+
+li::before{
+    content: "!                 ";
+    color: blue;
+    font-size: 18px;
+}
+
+.box{
+    width: 100px;
+    height: 100px;
+    background-color: blue;
+    position: relative;
+    animation: moveBox 3s infinite alternate;
+}
+
+@keyframes moveBox{
+    from{
+        left: 0;
+    }
+
+    to{
+        left: 500px;
+    }
+}
+
+.spinner{
+    width: 60px;
+    height: 60px;
+    border: 6px solid lightgray;
+    border-top: 6px solid blue;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin{
+    from{
+        transform: rotate(0deg);
+    }
+
+    to{
+        transform: rotate(360deg);
+    }
+}
+img{
+    width: 200px;
+    height: auto;
+   
+}
+img:hover{
+    rotate: 45deg;
+}
+
+
+.image img{
+    width: 400px;
+
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+    from{
+        transform: scale(1);
+    }
+
+    to{
+        transform: scale(1.1);
+    }
+}
+
+.container{
+    width: 300px;
+    position: relative;
+}
+.container img{
+    width: 100%;
+}
+.container::after{
+    content: "";
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+     background:red;
+    position: absolute;
+    opacity: 0.2;
+}
+h2{
+    font-size: 80px;
+}
+.tooltip{
+    position: relative;
+    display: inline-block;
+}
+.tooltip::after{
+    content: "!!!";
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: black;
+    color: white;
+
+    padding: 6px 10px;
+    border-radius: 5px;
+
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.3s;
+}
+
+.tooltip:hover::after{
+    visibility: visible;
+    opacity: 1;
+}
